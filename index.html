@@ -288,7 +288,7 @@ input[type=range]{width:100%;accent-color:var(--bur);height:44px}
  <section class="statement reveal"><p id="stmt"></p></section>
  <section id="projects">
   <div class="pin" id="pin"><div class="stage" id="stage">
-   <div class="ptitle" id="ptitle"><h2><span data-i="projT"></span><sup id="pcount"></sup></h2><p class="note" data-i="projH"></p></div>
+   <div class="ptitle" id="ptitle"><h2><span data-i="projT"></span></h2><p class="note" data-i="projH"></p></div>
    <div class="hover-name" id="hname" aria-live="polite"></div>
   </div></div>
   <div class="list" id="list"></div>
@@ -350,7 +350,6 @@ function renderStage(){
   el.innerHTML=`<img src="${src(t.im)}" alt="" draggable="false"><figcaption class="cap">${nm(t.p)}</figcaption>`;
   el.style.width=`clamp(${sl[2]*6}px,${sl[2]}vw,${sl[2]*16}px)`;el.style.zIndex=Math.round(sl[3]*40);
   stage.appendChild(el);return {el,x:sl[0],y:sl[1],d:sl[3]}});
- $("#pcount").textContent=`(${N})`;
  list.innerHTML=`<h3>${U().vList}</h3>`+P.map((p,i)=>`<button class="row" data-id="${p.id}" data-img="${src(p.fan)}"><i>${String(i+1).padStart(2,"0")}</i><b>${nm(p)}</b><span>${tx(p.type)}</span><em class="note">${U().open} ↗</em></button>`).join("");
  onScroll();
 }
