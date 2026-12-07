@@ -50,46 +50,31 @@ a{color:inherit}
 .statement{padding:clamp(56px,8vw,110px) max(6vw,18px) clamp(20px,3vw,40px);text-align:center;max-width:1000px;margin:0 auto}
 .statement p{font-size:clamp(22px,2.6vw,32px);line-height:1.35;margin:0;text-wrap:balance}
 .statement em{font-family:"Pinyon Script",cursive;font-style:normal;font-size:1.45em;color:#f3c9cf;display:block;margin-top:.15em}
-#projects{padding:clamp(30px,4vw,50px) max(4vw,14px) 0;position:relative;isolation:isolate}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto 10px;border-bottom:1px solid rgba(246,236,230,.18);padding-bottom:12px}
-.sec-head h2{margin:0;font-size:clamp(46px,6vw,76px);font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.1}
-.sec-head .hint{color:rgba(246,236,230,.65)}
-.views{display:flex;gap:6px}
-.views button{font-family:Marcellus,serif;text-transform:uppercase;letter-spacing:.06em;font-size:13px;padding:10px 14px;min-height:44px;border:1px solid rgba(246,236,230,.3);border-radius:30px}
-.views button[aria-pressed=true]{background:var(--cream);color:var(--deep);border-color:var(--cream)}
-
-.fanwrap{max-width:1100px;margin:0 auto;padding:24px 0 10px;text-align:center}
-.fan{position:relative;width:min(1000px,94vw);aspect-ratio:1.9;margin:0 auto;touch-action:manipulation}
-.blade{position:absolute;left:50%;bottom:3%;width:24%;height:93%;margin-left:-12%;transform-origin:50% 100%;transform:rotate(var(--a0,0deg));transition:transform 1s cubic-bezier(.6,0,.2,1),filter .3s;cursor:pointer;z-index:var(--z)}
-.fan.open .blade{transform:rotate(var(--a))}
-.fan.open .blade:hover,.fan.open .blade.hot,.fan.open .blade:focus-visible{transform:rotate(var(--a)) translateY(-7%)}
-.fan.open .blade:hover .leaf::after,.fan.open .blade.hot .leaf::after{opacity:.25}
-.blade .clip{position:absolute;inset:0;clip-path:var(--clip);-webkit-clip-path:var(--clip)}
-.leaf{position:absolute;left:0;right:0;top:0;height:64%;background:#2a070c}
-.leaf img{position:absolute;left:0;right:0;top:30%;bottom:0;width:100%;height:70%;object-fit:cover}
-.leaf::before{content:"";position:absolute;left:0;right:0;top:0;height:44%;z-index:1;background:url(img/lace.webp) 50% 40%/auto 300% repeat #3f0a12;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
-.leaf::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgba(63,10,18,0) 30%,rgba(63,10,18,.35));transition:opacity .3s}
-.leaf .edge{position:absolute;inset:0;z-index:3;border-left:1px solid rgba(246,236,230,.55);border-right:1px solid rgba(246,236,230,.55)}
-.stick{position:absolute;left:50%;transform:translateX(-50%);top:62%;bottom:0;width:20%;background:linear-gradient(90deg,#d9c8b4,#f4e9db 45%,#cdb9a2);border-radius:2px;
-box-shadow:inset 0 0 0 1px rgba(120,90,60,.25)}
-.stick::before{content:"";position:absolute;inset:6px 30%;border-left:1px solid rgba(120,90,60,.25);border-right:1px solid rgba(120,90,60,.25)}
-.blade .lbl{position:absolute;left:50%;top:66%;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:Marcellus,serif;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(9px,1vw,12px);color:var(--deep);white-space:nowrap;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s .6s}
-.fan.open .blade .lbl{opacity:1}
-.pivot{position:absolute;left:50%;bottom:3%;width:22px;height:22px;margin:0 0 -11px -11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7ee,#bfa48a 70%);box-shadow:0 2px 6px rgba(0,0,0,.4);z-index:30}
-.fancap{min-height:84px;margin-top:4px}
-.fancap b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(40px,5vw,62px);line-height:1.1}
-.fancap span{color:rgba(246,236,230,.7)}
-.fanbtn{margin-top:8px;font-family:Marcellus,serif;text-transform:uppercase;letter-spacing:.06em;font-size:13px;min-height:44px;padding:0 20px;border:1px solid rgba(246,236,230,.4);border-radius:30px}
-.fanbtn:hover{background:var(--cream);color:var(--deep)}
-.list{max-width:1240px;margin:0 auto;display:none;padding-bottom:20px}
-.list.on{display:block}.fanwrap.off{display:none}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:18px;align-items:baseline;width:100%;text-align:left;padding:18px 4px;border-bottom:1px solid rgba(246,236,230,.18);transition:padding .3s,color .3s}
+#projects{position:relative}
+.pin{height:330vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.tile{position:absolute;left:50%;top:50%;margin:0;cursor:pointer;will-change:transform,opacity;transform-origin:50% 50%}
+.tile img{display:block;width:100%;height:auto;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transition:filter .3s}
+.tile.draw img{background:var(--paper);padding:6%}
+.tile:hover img,.tile:focus-visible img{filter:brightness(1.08)}
+.tile .cap{position:absolute;left:0;top:calc(100% + 6px);white-space:nowrap;font-family:Marcellus,serif;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--cream);opacity:0;transition:opacity .3s}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1}
+.ptitle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:50;pointer-events:none;will-change:opacity,transform}
+.ptitle h2{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(64px,10vw,140px);line-height:1;text-shadow:0 2px 30px rgba(30,0,6,.7)}
+.ptitle h2 sup{font-family:Marcellus,serif;font-size:.18em;vertical-align:top;margin-left:.2em;letter-spacing:.04em}
+.ptitle p{margin:.5em 0 0;color:rgba(246,236,230,.75)}
+.hover-name{position:absolute;left:0;right:0;bottom:5vh;text-align:center;z-index:51;pointer-events:none;font-family:"Pinyon Script",cursive;font-size:clamp(34px,4vw,52px);min-height:1.2em;opacity:0;transition:opacity .3s}
+.hover-name.on{opacity:1}
+.list{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,50px) max(4vw,14px) 20px}
+.list h3{margin:0 0 6px;font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:rgba(246,236,230,.6)}
+.row{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1.1fr) auto;gap:18px;align-items:baseline;width:100%;text-align:left;padding:18px 4px;border-bottom:1px solid rgba(246,236,230,.18);transition:padding .3s,color .3s}
+.row i{font-style:normal;font-family:"Courier Prime",monospace;font-size:13px;color:rgba(246,236,230,.5)}
 .row:hover{padding-left:18px;color:#f3c9cf}
 .row b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.05}
 .row span{color:rgba(246,236,230,.7)}
 .peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;pointer-events:none;z-index:40;opacity:0;transition:opacity .2s;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
 .peek img{width:100%;height:100%;object-fit:cover}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:2px}.row em{display:none}.blade .lbl{display:none}}
+@media(max-width:600px){.row{grid-template-columns:2em minmax(0,1fr);gap:2px 10px}.row span{grid-column:2}.row em{display:none}.pin{height:290vh}}
 .melt{height:clamp(160px,22vw,280px)}
 .melt.a{background:linear-gradient(var(--deep),#7a4a4e 45%,#d9c6c0 78%,var(--paper))}
 .melt.b{background:linear-gradient(var(--paper),#dcbcbc 35%,#a0525b 70%,var(--bur))}
@@ -187,6 +172,18 @@ video{width:100%;display:block;background:#000}
 .lab .side2 p{margin:0 0 .8em}
 .lab svg{width:100%;height:auto;display:block}
 @media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab.det{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.dsec{position:relative;max-width:min(100%,calc(80vh * .567));margin:0 auto}
+.dsec img{width:100%}
+.dn{position:absolute;width:5.2%;aspect-ratio:1;margin:0;transform:translate(-50%,-50%);border-radius:50%;transition:background .25s,box-shadow .25s}
+.dn::after{content:"";position:absolute;inset:-60%}
+.dn.in{box-shadow:0 0 0 2px rgba(110,20,32,.55)}
+.dn.on{background:rgba(110,20,32,.35);box-shadow:0 0 0 3px var(--bur)}
+.dlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:62vh;overflow:auto}
+.dlist li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:8px;border-radius:6px;cursor:pointer;font-size:16px}
+.dlist li b{font-family:Marcellus,serif;font-weight:400;color:var(--bur);width:2em;height:2em;border:1px solid var(--bur);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.dlist li.on{background:rgba(110,20,32,.09)}
+@media(max-width:820px){.lab.det{grid-template-columns:minmax(0,1fr)}.dlist{max-height:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .chips button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:30px;font-family:Marcellus,serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;background:var(--paper)}
 .chips button[aria-pressed=true]{background:var(--bur);color:var(--cream);border-color:var(--bur)}
@@ -265,15 +262,10 @@ input[type=range]{width:100%;accent-color:var(--bur);height:44px}
 <div class="dark">
  <section class="statement reveal"><p id="stmt"></p></section>
  <section id="projects">
-  <div class="sec-head">
-   <div><h2 data-i="projT"></h2><span class="note hint" data-i="projH"></span></div>
-   <div class="views" role="group" aria-label="View"><button data-v="fan" aria-pressed="true" data-i="vFan"></button><button data-v="list" aria-pressed="false" data-i="vList"></button></div>
-  </div>
-  <div class="fanwrap" id="fanwrap">
-   <div class="fan" id="fan"></div>
-   <div class="fancap" id="fancap" aria-live="polite"></div>
-   <button class="fanbtn" id="fanbtn"></button>
-  </div>
+  <div class="pin" id="pin"><div class="stage" id="stage">
+   <div class="ptitle" id="ptitle"><h2><span data-i="projT"></span><sup id="pcount"></sup></h2><p class="note" data-i="projH"></p></div>
+   <div class="hover-name" id="hname" aria-live="polite"></div>
+  </div></div>
   <div class="list" id="list"></div>
  </section>
 </div>
@@ -319,41 +311,45 @@ const lt=$("#laceTop"),lr=$("#laceRef");let tgt=0,cx=0;
 addEventListener("pointermove",e=>{tgt=(e.clientX/innerWidth-.5)*-40});
 (function loop(){cx+=(tgt-cx)*.06;const v=`calc(50% + ${cx.toFixed(1)}px) 0`;lt.style.backgroundPosition=v;lr.style.backgroundPosition=v;requestAnimationFrame(loop)})();
 
-/* ---------- fan ---------- */
-const fan=$("#fan"),cap=$("#fancap"),fbtn=$("#fanbtn"),list=$("#list"),peek=$("#peek");
-const N=P.length,SPAN=150,step=SPAN/(N-1);
-function scallop(){ // clip path: wedge with scalloped lace top
- const pts=[];const n=7;
- for(let i=0;i<=n*4;i++){const t=i/(n*4);const x=t*100;const y=6-3.2*Math.abs(Math.sin(t*n*Math.PI));pts.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`)}
- return `polygon(${pts.join(",")},58% 100%,42% 100%)`;
+/* ---------- pinned scroll field ---------- */
+const stage=$("#stage"),pin=$("#pin"),ptitle=$("#ptitle"),hname=$("#hname"),list=$("#list"),peek=$("#peek");
+const N=P.length;
+const SLOTS=[[-38,-30,13,.95],[-13,-37,9,.55],[13,-34,11,.7],[36,-27,15,1],[-43,3,10,.65],[41,5,12,.85],[-31,31,14,.9],[-7,37,9,.5],[17,31,12,.65],[39,35,10,.55],[-24,-14,8,.35],[26,-11,8,.4],[-22,17,7,.3],[23,16,8,.35],[-2,-24,6,.22],[3,24,7,.25]];
+let tiles=[];
+function tileList(){const out=[];P.forEach(p=>{const g=(p.blocks.find(b=>b.k==="gal")||{}).items||[];const imgs=[p.fan];const figs=p.blocks.filter(b=>b.k==="fig").flatMap(b=>b.items);const extra=g.find(x=>x[0]!==p.fan)||figs.find(x=>x[0]!==p.fan);if(extra)imgs.push(extra[0]);imgs.forEach(im=>out.push({p,im}))});return out}
+function renderStage(){
+ stage.querySelectorAll(".tile").forEach(t=>t.remove());
+ const tl=tileList();
+ tiles=tl.slice(0,SLOTS.length).map((t,i)=>{const sl=SLOTS[(i*7)%SLOTS.length];const el=document.createElement("figure");
+  el.className="tile"+(/-(sec|sketch|plaza|axo|plan|ry|sections|diagram)/.test(t.im)?" draw":"");el.tabIndex=0;el.setAttribute("role","button");el.dataset.id=t.p.id;el.setAttribute("aria-label",nm(t.p));
+  el.innerHTML=`<img src="${src(t.im)}" alt="" draggable="false"><figcaption class="cap">${nm(t.p)}</figcaption>`;
+  el.style.width=`clamp(${sl[2]*6}px,${sl[2]}vw,${sl[2]*16}px)`;el.style.zIndex=Math.round(sl[3]*40);
+  stage.appendChild(el);return {el,x:sl[0],y:sl[1],d:sl[3]}});
+ $("#pcount").textContent=`(${N})`;
+ list.innerHTML=`<h3>${U().vList}</h3>`+P.map((p,i)=>`<button class="row" data-id="${p.id}" data-img="${src(p.fan)}"><i>${String(i+1).padStart(2,"0")}</i><b>${nm(p)}</b><span>${tx(p.type)}</span><em class="note">${U().open} ↗</em></button>`).join("");
+ onScroll();
 }
-const CLIP=scallop();
-function renderFan(){
- fan.innerHTML=P.map((p,i)=>{const a=-SPAN/2+i*step;return `<div class="blade" role="button" tabindex="0" data-id="${p.id}" data-i="${i}" style="--a:${a}deg;--a0:${(i-(N-1)/2)*1.2}deg;--z:${i+1};--clip:${CLIP}" aria-label="${nm(p)}">
-  <div class="clip"><div class="leaf"><img src="img/${p.fan}.${p.fan.startsWith("hilo")?"webp":"jpg"}" alt="" loading="lazy" ${p.contain?'style="object-fit:contain;background:#f4efea"':""}><span class="edge"></span></div></div>
-  <div class="stick"></div><span class="lbl">${nm(p)}</span></div>`}).join("")+`<span class="pivot" aria-hidden="true"></span>`;
- list.innerHTML=P.map(p=>`<button class="row" data-id="${p.id}" data-img="img/${p.fan}.${p.fan.startsWith("hilo")?"webp":"jpg"}"><b>${nm(p)}</b><span>${tx(p.type)}</span><em class="note">${U().open} ↗</em></button>`).join("");
- setCap(null);fbtn.textContent=fan.classList.contains("open")?U().closeFan:U().openFan;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function onScroll(){
+ const r=pin.getBoundingClientRect(),H=pin.offsetHeight-innerHeight;
+ let p=Math.min(1,Math.max(0,-r.top/H)); if(reduce)p=0;
+ const W=stage.clientWidth,Hh=stage.clientHeight;
+ tiles.forEach(t=>{const k=1+p*p*7*t.d+p*1.2*t.d;const x=t.x/100*W*k,y=t.y/100*Hh*k;
+  const sc=.55+.45*t.d+p*2.2*t.d;const out=Math.max(0,1-Math.max(0,k-3)/3);
+  t.el.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+  t.el.style.opacity=out.toFixed(3)});
+ ptitle.style.opacity=(1-Math.max(0,(p-.82)/.18)).toFixed(3);
+ ptitle.style.transform=`translate(-50%,-50%) scale(${(1+p*.15).toFixed(3)})`;
 }
-function setCap(p){cap.innerHTML=p?`<b>${nm(p)}</b><span class="note">${tx(p.note)}</span>`:`<span class="note">${U().projH}</span>`}
-function setFan(open){fan.classList.toggle("open",open);fbtn.textContent=open?U().closeFan:U().openFan}
-fbtn.onclick=()=>setFan(!fan.classList.contains("open"));
-let opened=false;
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!opened){opened=true;setTimeout(()=>setFan(true),250)}}),{threshold:.45}).observe(fan);
-fan.addEventListener("pointerover",e=>{const b=e.target.closest(".blade");if(b&&fan.classList.contains("open"))setCap(P[+b.dataset.i])});
-fan.addEventListener("pointerleave",()=>setCap(null));
-fan.addEventListener("click",e=>{const b=e.target.closest(".blade");if(!b)return;
- if(!fan.classList.contains("open")){setFan(true);return}
- const coarse=matchMedia("(hover:none)").matches;
- if(coarse&&!b.classList.contains("hot")){fan.querySelectorAll(".blade").forEach(x=>x.classList.toggle("hot",x===b));setCap(P[+b.dataset.i]);return}
- openP(b.dataset.id)});
-fan.addEventListener("keydown",e=>{const b=e.target.closest(".blade");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(!fan.classList.contains("open"))setFan(true);else openP(b.dataset.id)}});
-fan.addEventListener("focusin",e=>{const b=e.target.closest(".blade");if(b)setCap(P[+b.dataset.i])});
+addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});addEventListener("resize",onScroll);
+stage.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)openP(t.dataset.id)});
+stage.addEventListener("keydown",e=>{const t=e.target.closest(".tile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openP(t.dataset.id)}});
+stage.addEventListener("pointerover",e=>{const t=e.target.closest(".tile");if(t){hname.textContent=nm(P.find(p=>p.id===t.dataset.id));hname.classList.add("on")}});
+stage.addEventListener("pointerout",e=>{if(e.target.closest(".tile"))hname.classList.remove("on")});
 list.addEventListener("click",e=>{const r=e.target.closest(".row");if(r)openP(r.dataset.id)});
 list.addEventListener("pointerover",e=>{const r=e.target.closest(".row");if(r&&matchMedia("(hover:hover)").matches){peek.querySelector("img").src=r.dataset.img;peek.style.opacity=1}});
 list.addEventListener("pointerleave",()=>peek.style.opacity=0);
 list.addEventListener("pointermove",e=>{peek.style.transform=`translate(${e.clientX+24}px,${e.clientY-110}px) rotate(-2deg)`});
-document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;document.querySelectorAll(".views button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#fanwrap").classList.toggle("off",v!=="fan");list.classList.toggle("on",v==="list")});
 
 /* ---------- CV ---------- */
 function renderCV(){const c=CV[L];
@@ -363,7 +359,7 @@ function renderCV(){const c=CV[L];
 
 /* ---------- project book ---------- */
 const book=$("#book");let cur=null,lbList=[],lbI=0;
-const src=id=>`img/${id}.${/^(hilo-|iam-(plan|axo|sec|det)|lima-(ry|axo|actual|prop|intext|light)|lun-(axo|elev|section|plan|detail)|sies-(sections|struct|plans|wall)|os-diagram|sw-)/.test(id)?"webp":"jpg"}`;
+const src=id=>`img/${id}.${/^(hilo-|iam-(plan|axo|sec|det)|lima-(ry|axo|actual|prop|intext|light)|lun-(axo|elev|section|plan|detail)|sies-(sections|struct|plans|wall)|os-diagram|sw-|bano-(sec|sketch))/.test(id)?"webp":"jpg"}`;
 const fig=(it)=>`<figure class="${it[2]||""}"><img src="${src(it[0])}" alt="${tx(it[1])}" loading="lazy" data-cap="${tx(it[1])}"><figcaption>${tx(it[1])}</figcaption></figure>`;
 function blockHTML(b,p){
  const H=b.h&&typeof b.h==="object"?`<h3>${tx(b.h)}</h3>`:"",Pp=b.p&&!Array.isArray(b.p)?`<p class="p">${tx(b.p)}</p>`:"";
@@ -385,7 +381,7 @@ function openP(id,push=true){
  const p=P[i],n=P[(i+1)%N],pv=P[(i-1+N)%N];cur=id;
  book.innerHTML=`<div class="bar"><span class="bt">${nm(p)}</span><nav><button data-go="${pv.id}" aria-label="${U().prev}">‹<span class="bl"> ${U().prev}</span></button><button data-go="${n.id}" aria-label="${U().next}"><span class="bl">${U().next} </span>›</button><button data-close aria-label="${U().close}"><span class="bl">${U().close} </span>×</button></nav></div>
  <section class="ph-hero"><div class="txt"><h2>${nm(p)}</h2><div class="sub">${tx(p.sub)}</div>
-  <dl class="meta"><dt>${U().type}</dt><dd>${tx(p.type)}</dd><dt>${U().place}</dt><dd>${tx(p.place)}</dd><dt>${U().team}</dt><dd>${p.team?tx(p.team):U().solo}</dd></dl></div>
+  <dl class="meta"><dt>${U().type}</dt><dd>${tx(p.type)}</dd>${p.place?`<dt>${U().place}</dt><dd>${tx(p.place)}</dd>`:""}${p.team!==undefined?`<dt>${U().team}</dt><dd>${p.team?tx(p.team):U().solo}</dd>`:""}</dl></div>
   <div class="img${p.contain?" contain":""}"><img src="${src(p.hero)}" alt=""></div></section>
  ${p.blocks.map(b=>blockHTML(b,p)).join("")}
  <button class="nextp" data-go="${n.id}"><span class="note">${U().nextP} →</span><b>${nm(n)}</b></button>`;
@@ -440,6 +436,7 @@ function labHTML(b,p){
  if(b.type==="iam")return `<div class="lab"><div><svg id="iamS" viewBox="0 0 440 440" role="img" aria-label="${tx(b.h)}"></svg></div><div class="side2"><div class="chips" id="iamC">${[1,2,3,4].map(i=>`<button aria-pressed="${i===1}" data-v="${i-1}">${i}</button>`).join("")}</div><p class="note" id="iamN"></p></div></div>`;
  if(b.type==="arches")return `<div class="lab arc"><div class="axo" id="axo"><img src="img/lun-axo.webp" alt="${tx(b.h)}">${AP.map((q,i)=>`<button class="spot${i===0?" on":""}" data-v="${i}" style="left:${q[0]}%;top:${q[1]}%">${i+1}</button>`).join("")}<svg class="walker" id="walker" viewBox="0 0 26 44" style="left:${AP[0][0]+4}%;top:${AP[0][1]-3}%"><circle cx="13" cy="7" r="6" fill="#6e1420"/><path d="M13 13c-7 0-10 8-11 30h22c-1-22-4-30-11-30z" fill="#6e1420"/></svg></div><input type="range" id="axoR" min="0" max="3" step="1" value="0" aria-label="${tx(b.h)}"><div class="side2"><div class="ptinfo" id="ptI"></div></div></div>`;
  if(b.type==="cats")return `<div class="lab"><div><svg id="catS" viewBox="0 0 620 340" role="img" aria-label="${tx(b.h)}"></svg></div><div class="side2"><div class="chips" id="catC">${b.r.map((r,i)=>`<button aria-pressed="${i===0}" data-v="${i}">${tx(r)}</button>`).join("")}</div></div></div>`;
+ if(b.type==="detail")return `<div class="lab det"><div class="dsec" id="dsec"><img src="img/bano-sec.webp" alt="${tx(b.h)}">${Object.entries(b.pts).map(([n,q])=>`<button class="dn" data-n="${n}" style="left:${q[0]}%;top:${q[1]}%" aria-label="${n}"></button>`).join("")}</div><div class="side2"><div class="chips" id="dgr">${b.groups.map((g,i)=>`<button aria-pressed="${i===0}" data-g="${i}">${tx(g[0])}</button>`).join("")}</div><ol class="dlist" id="dlist"></ol></div></div>`;
  if(b.type==="zoom")return `<div class="lab" style="align-items:start"><div class="zoomwrap"><div class="plz" id="plz"><img src="img/hilo-plaza.webp" alt="${tx(b.h)}">${b.spots.map((s,i)=>`<button class="spot" data-v="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${tx(s.t)}">${i+1}</button>`).join("")}</div></div><div class="zcard" id="zc"><p class="note">${U().tap}</p></div></div>`;
  return "";
 }
@@ -502,6 +499,18 @@ function initLab(b,p){
   };
   draw(0);$("#catC").onclick=e=>{const bt=e.target.closest("button");if(!bt)return;book.querySelectorAll("#catC button").forEach(x=>x.setAttribute("aria-pressed",x===bt));draw(+bt.dataset.v)};
  }
+ if(b.type==="detail"){
+  const sec=$("#dsec"),gl=$("#dgr"),ol=$("#dlist"),Ls=b.L[L]||b.L.es,dn=[...sec.querySelectorAll(".dn")];
+  let g=0,sel=null;
+  const draw=()=>{const [_,a,z]=b.groups[g];
+   dn.forEach(x=>{const n=+x.dataset.n;x.classList.toggle("in",n>=a&&n<=z);x.classList.toggle("on",n===sel)});
+   ol.innerHTML=Array.from({length:z-a+1},(_,i)=>a+i).map(n=>`<li class="${n===sel?"on":""}" data-n="${n}"><b>${n}</b><span>${Ls[n-1]}</span></li>`).join("");
+   const cur=ol.querySelector("li.on");if(cur)cur.scrollIntoView({block:"nearest"});};
+  gl.onclick=e=>{const bt=e.target.closest("button");if(!bt)return;g=+bt.dataset.g;sel=null;gl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===bt));draw()};
+  sec.onclick=e=>{const d=e.target.closest(".dn");if(!d)return;const n=+d.dataset.n;g=b.groups.findIndex(q=>n>=q[1]&&n<=q[2]);sel=n;gl.querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",i===g));draw()};
+  ol.onclick=e=>{const li=e.target.closest("li");if(li){sel=+li.dataset.n;draw()}};
+  draw();
+ }
  if(b.type==="zoom"){
   const plz=$("#plz"),zc=$("#zc"),sp=[...plz.querySelectorAll(".spot")];
   const show=k=>{
@@ -527,7 +536,7 @@ function setLang(l){
  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(UI[l][k])el.textContent=UI[l][k]});
  const st=UI[l].stmt.split(" — ");$("#stmt").innerHTML=`${st[0]} —<em>${st[1]||""}</em>`;
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
- renderFan();renderCV();if(cur)openP(cur,false);
+ renderStage();renderCV();if(cur)openP(cur,false);
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 function route(){const h=location.hash.slice(1);if(P.some(p=>p.id===h))openP(h,false);else if(cur)closeP(false)}
