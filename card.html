@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Marcellus&family=EB+Garamond:ital@0;1&family=Courier+Prime&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#888;overflow:hidden}
-.c{position:absolute;left:0;top:0;width:1442px;height:824px;overflow:hidden;display:none}
+.c{position:absolute;left:0;top:0;transform-origin:0 0;width:1442px;height:824px;overflow:hidden;display:none}
 :target{display:block}
 #front{background:linear-gradient(180deg,#6e1420 0%,#6e1420 46%,#5a101b 64%,#3f0a12 100%);color:#f6ece6}
 #front .lace{position:absolute;left:-2%;right:-2%;top:0;height:58%;background:url(img/lace.webp) repeat-x;background-size:auto 100%;background-position:50% 0}
@@ -24,4 +24,4 @@ html,body{margin:0;background:#888;overflow:hidden}
 </style></head><body>
 <div class="c" id="front"><div class="lace"></div><div class="ref"><div></div></div><div class="halo"></div><h1>judit reiés</h1><div class="sd">spatial design<i></i></div></div>
 <div class="c" id="back"><div class="lace"></div><div class="in"><h2>judit reiés</h2><div class="r"></div><p>+34 610 34 99 12</p><p>judit.fr.18@gmail.com</p><p>Barcelona</p><p class="m">juditreies.github.io/juditreies</p></div></div>
-</body></html>
+<script>const f=()=>{const k=Math.min(innerHeight/824,innerWidth/1442);document.querySelectorAll(".c").forEach(c=>c.style.transform=`scale(${k})`)};f();addEventListener("resize",f)</script></body></html>
