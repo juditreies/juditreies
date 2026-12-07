@@ -32,13 +32,13 @@ window.CV={
    ["Cursos",[["Para maquetas espaciales","Cortadora láser · Impresora 3D · Fresadora CNC"],["Por curiosidad propia","Revelado analógico · Estudio de fotografía y vídeo"]]],
    ["Idiomas",[["Español · Catalán","Nativo"],["Inglés · Italiano · Francés","C1 · A2 · A1"]]],
    ["Competencias digitales",[["Diseño y edición 2D","Photoshop · Illustrator · InDesign · Premiere"],["Diseño 3D","AutoCAD · D5 Render · Rhinoceros 3D"]]],
-   ["Experiencia seleccionada",[["Concurso MINI de diseño (2026 – 2027)","Concursando con El hilo azul"],["Cajera y atención al cliente (2026)","Caprabo, La Garriga"],["Filmmaker de bodas (2025)",""],["Auxiliar de servicio, Futbol Club Barcelona (2024 – 2026)","Camp Nou, Barcelona"]]]]},
+   ["Experiencia seleccionada",[["Concurso MINI de diseño (2026 – 2027)","Concursando con El hilo azul"],["Cajera y atención al cliente (2026)","Caprabo, La Garriga"],["Filmmaker de bodas (2025)",""],["Auxiliar de servicios, Futbol Club Barcelona (2024 – 2026)","Camp Nou, Barcelona"]]]]},
  ca:{title:"sobre mi",bio:["Em dic Judit Ferrer Reyes, també coneguda com a Judit Reiés.","Soc una dissenyadora d'interiors espanyola a qui sempre han inspirat els espais orgànics i continus com a forma d'integració social per a totes les persones que habiten les meves obres.","Actualment visc a Barcelona.","Carnet de conduir B i vehicle propi."],
   blocks:[["Formació",[["Grau en Disseny d'Espais (2024 – actualitat)","BAU, Centre Universitari d'Arts i Disseny de Barcelona"],["Erasmus, Facultat d'Arquitectura (1 febr. – 30 juny 2027)","Sapienza Università di Roma"],["Batxillerat científic (2022 – 2024)","IES la Vall del Tenes, Santa Eulàlia de Ronçana"]]],
    ["Cursos",[["Per a maquetes espacials","Talladora làser · Impressora 3D · Fresadora CNC"],["Per curiositat pròpia","Revelat analògic · Estudi de fotografia i vídeo"]]],
    ["Idiomes",[["Castellà · Català","Natiu"],["Anglès · Italià · Francès","C1 · A2 · A1"]]],
    ["Competències digitals",[["Disseny i edició 2D","Photoshop · Illustrator · InDesign · Premiere"],["Disseny 3D","AutoCAD · D5 Render · Rhinoceros 3D"]]],
-   ["Experiència seleccionada",[["Concurs MINI de disseny (2026 – 2027)","Concursant amb El fil blau"],["Caixera i atenció al client (2026)","Caprabo, La Garriga"],["Filmmaker de casaments (2025)",""],["Auxiliar de servei, Futbol Club Barcelona (2024 – 2026)","Camp Nou, Barcelona"]]]]}
+   ["Experiència seleccionada",[["Concurs MINI de disseny (2026 – 2027)","Concursant amb El fil blau"],["Caixera i atenció al client (2026)","Caprabo, La Garriga"],["Filmmaker de casaments (2025)",""],["Auxiliar de serveis, Futbol Club Barcelona (2024 – 2026)","Camp Nou, Barcelona"]]]]}
 };
 
 /* t = {en,es,ca} */
