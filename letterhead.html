@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>membrete</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#888;overflow:hidden}
+.h{position:absolute;left:0;top:0;width:1400px;height:560px;overflow:hidden;background:#f4efea;transform-origin:0 0}
+.lace{position:absolute;left:-2%;right:-2%;top:0;height:46%;background:url(img/lace.webp) repeat-x;background-size:auto 100%;background-position:50% 0;filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(2400%) hue-rotate(330deg);opacity:.17;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+h1{position:absolute;left:150px;top:120px;margin:0;font:400 250px/1 "Pinyon Script",cursive;color:#6e1420;transform:rotate(-9deg);transform-origin:0 50%;white-space:nowrap}
+.sd{position:absolute;right:110px;bottom:70px;font:400 34px/1 Marcellus,serif;letter-spacing:.32em;text-transform:uppercase;color:#1d1414}
+.sd i{display:block;margin:16px 0 0 auto;width:46%;height:2px;background:#6e1420}
+</style></head><body>
+<div class="h" id="h"><div class="lace"></div><h1>judit reiés</h1><div class="sd">spatial design<i></i></div></div>
+<script>const f=()=>{document.getElementById('h').style.transform=`scale(${Math.min(innerWidth/1400,innerHeight/560)})`};f();addEventListener('resize',f)</script>
+</body></html>
