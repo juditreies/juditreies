@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tarjeta</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Marcellus&family=EB+Garamond:ital@0;1&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#888;overflow:hidden}
+.c{position:absolute;left:0;top:0;width:1442px;height:824px;overflow:hidden;display:none}
+:target{display:block}
+#front{background:linear-gradient(180deg,#6e1420 0%,#6e1420 46%,#5a101b 64%,#3f0a12 100%);color:#f6ece6}
+#front .lace{position:absolute;left:-2%;right:-2%;top:0;height:58%;background:url(img/lace.webp) repeat-x;background-size:auto 100%;background-position:50% 0}
+#front .ref{position:absolute;left:-2%;right:-2%;top:58%;height:42%;overflow:hidden}
+#front .ref div{position:absolute;inset:0;height:138%;background:url(img/lace.webp) repeat-x;background-size:auto 72.5%;background-position:50% 100%;transform:scaleY(-1);transform-origin:top;top:auto;bottom:0;opacity:.35;-webkit-mask:linear-gradient(to top,#000,transparent 70%);mask:linear-gradient(to top,#000,transparent 70%)}
+#front h1{position:absolute;left:0;right:0;top:268px;margin:0;text-align:center;font:400 232px/1 "Pinyon Script",cursive;color:#fbf3ee;text-shadow:0 4px 40px rgba(40,0,6,.75)}
+#front .halo{position:absolute;left:50%;top:400px;width:1100px;height:420px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(110,20,32,.95),rgba(110,20,32,.75) 55%,transparent)}
+#front .sd{position:absolute;right:92px;bottom:78px;font:400 34px/1 Marcellus,serif;letter-spacing:.32em;text-transform:uppercase}
+#front .sd i{display:block;margin:16px 0 0 auto;width:46%;height:2px;background:#f6ece6}
+#back{background:#f4efea;color:#1d1414}
+#back .lace{position:absolute;left:-2%;right:-2%;bottom:-4%;height:34%;background:url(img/lace.webp) repeat-x;background-size:auto 100%;background-position:50% 100%;transform:scaleY(-1);filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(2400%) hue-rotate(330deg);opacity:.16}
+#back .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:118px}
+#back h2{margin:0;font:400 150px/1 "Pinyon Script",cursive;color:#6e1420}
+#back .r{width:260px;height:2px;background:#6e1420;opacity:.6;margin:34px 0 40px}
+#back p{margin:0 0 14px;font:400 40px/1.2 "EB Garamond",serif}
+#back p.m{font:400 31px/1.2 "Courier Prime",monospace;color:#6b5a58}
+</style></head><body>
+<div class="c" id="front"><div class="lace"></div><div class="ref"><div></div></div><div class="halo"></div><h1>judit reiés</h1><div class="sd">spatial design<i></i></div></div>
+<div class="c" id="back"><div class="lace"></div><div class="in"><h2>judit reiés</h2><div class="r"></div><p>+34 610 34 99 12</p><p>judit.fr.18@gmail.com</p><p>Barcelona</p><p class="m">juditreies.github.io/juditreies</p></div></div>
+</body></html>
